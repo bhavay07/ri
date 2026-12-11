@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 24 100% 98%; /* Cream #FFF9F5 */
+    --foreground: 313 19% 28%; /* Dark Plum #563B50 */
+    --card: 0 0% 100%;
+    --card-foreground: 313 19% 28%;
+    --primary: 342 75% 82%; /* Soft Rose #F4AFC4 */
+    --primary-foreground: 313 25% 22%;
+    --secondary: 258 76% 93%; /* Lavender #E6DDFB */
+    --secondary-foreground: 313 19% 28%;
+    --muted: 336 100% 95%;
+    --muted-foreground: 313 15% 45%;
+    --accent: 335 100% 92%; /* Baby Pink #FFD6E7 */
+    --accent-foreground: 313 19% 28%;
+    --border: 339 60% 88%;
+    --input: 339 60% 88%;
+    --ring: 340 72% 75%;
+    --radius: 1.5rem;
+  }
+
+  .dark {
+    /* Optional Dark-Pink Romantic Velvet Mode */
+    --background: 318 35% 11%;
+    --foreground: 336 100% 96%;
+    --card: 318 32% 16%;
+    --card-foreground: 336 100% 96%;
+    --primary: 340 80% 72%;
+    --primary-foreground: 318 40% 10%;
+    --secondary: 270 30% 24%;
+    --secondary-foreground: 336 100% 95%;
+    --muted: 318 28% 20%;
+    --muted-foreground: 335 40% 78%;
+    --accent: 336 52% 26%;
+    --accent-foreground: 336 100% 96%;
+    --border: 335 35% 28%;
+    --input: 335 35% 28%;
+    --ring: 340 80% 72%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans overflow-x-hidden transition-colors duration-500;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+/* Custom Romantic Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff9f5;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #22121e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #f8bbd0 0%, #e6ddfb 50%, #f4afc4 100%);
+  border-radius: 9999px;
+  border: 2px solid #fff9f5;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b84a76 0%, #6d4b8e 100%);
+  border: 2px solid #22121e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f4afc4 0%, #d4b9f7 100%);
+}
+
+/* Scrapbook paper subtle texture */
+.paper-texture {
+  background-image:
+    radial-gradient(rgba(86, 59, 80, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(244, 175, 196, 0.08) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.dark .paper-texture {
+  background-image:
+    radial-gradient(rgba(255, 214, 231, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(230, 221, 251, 0.04) 1px, transparent 0);
+}
+
+/* 3D Card Flip utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.clip-envelope {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
