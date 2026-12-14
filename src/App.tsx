@@ -19,6 +19,7 @@ import { TrueSoulGallery } from "@/components/sections/TrueSoulGallery";
 import { HinglishJokes } from "@/components/sections/HinglishJokes";
 import { ReasonsSection } from "@/components/sections/ReasonsSection";
 import { VirtualHug } from "@/components/sections/VirtualHug";
+import { WishesAndAnviSection } from "@/components/sections/WishesAndAnviSection";
 import { ForgivenessSection } from "@/components/sections/ForgivenessSection";
 import { MysteryGift } from "@/components/sections/MysteryGift";
 import { FinalMessage } from "@/components/sections/FinalMessage";
@@ -141,6 +142,11 @@ export function App() {
 
           <SectionDivider label="ek jaadu ki jhappi 🧸" />
           <VirtualHug />
+
+          <SectionDivider label="11:11 wishes & Anvi ✨" />
+          <WishesAndAnviSection
+            onProceedToForgiveness={() => scrollToSection("forgiveness")}
+          />
 
           <SectionDivider label="please? 🥺" />
           <ForgivenessSection

@@ -62,15 +62,17 @@ export const SITE_CONFIG = {
     { id: "jokes", label: "Laughs" },
     { id: "reasons", label: "10 Reasons" },
     { id: "hug", label: "Virtual Hug" },
+    { id: "wishes", label: "11:11" },
     { id: "forgiveness", label: "Chance?" },
     { id: "gift", label: "Surprise" },
   ],
   surpriseNotes: [
     "Psst Ridhi... Bhavay ka dil abhi bhi tumhare naam pe hi dhadakta hai 💗",
+    "11:11 Wish Alert ✨ — Bhavay ne har baar sirf Ridhi ki khushi maangi hai 🥹💗",
     "Khada hoon aaj bhi wahin... bas tumhari ek smile aur tumhare haath ki talaash mein 🥹🎵",
     "Scientific fact: Ridhi is 100% right even when she's 1% sleepy & 99% dramatic 😌",
-    "Kabhi chupke se yeh socha hai? Tumhari khamoshi mujhe sabse zyada dard deti hai 💔💗",
-    "Peace Treaty Offer: Tumhari ek smile = lifetime supply of momos & forehead kisses 🥟💋",
+    "Little sis Anvi bhi Team Bhavay pe hai — ab toh maaf karna padega didi! 👧👑",
+    "Peace Treaty Offer: Tumhari ek smile = lifetime supply of extra-cheese pizza & forehead kisses 🍕💋",
     "Breaking news: Teddy bear ne bhi bol diya — 'Bhai, Ridhi jaisi koi nahi hai' 🧸✨",
     "Plot twist: Chahe jitni bhi fights ho jaayein, you're still my favourite notification 📱💖",
   ],
@@ -86,7 +88,7 @@ export const HERO_CONTENT = {
     "Areyyy! Gussa hona allowed hai, lekin iss bechare aashiq ko 2 minute toh milne chahiye na? 🥹",
   angryReactions: [
     "Areyyy! Gussa hona allowed hai, lekin iss bechare aashiq ko 2 minute toh milne chahiye na? 🥹",
-    "Accha baba, 100% meri galti! Momos + chai + extra cheesy apology bhej doon? 🥟☕💗",
+    "Accha baba, 100% meri galti! Cheesy pizza + cold coffee + extra emotional apology bhej doon? 🍕☕💗",
     "Dekho teddy bhi rone wala hai ab... dil pathar ka mat banao meri cute si madam ji 😭🧸",
     "Official legal notice: Bhavay ka dimaag Ridhi ki smile ke bina 404 Not Found ho chuka hai 💔👉👈",
     "Okay last offer: Tap 'Okay, bolo 💗' aur badle mein lifetime forehead kisses FREE! 💋✨",
@@ -143,8 +145,8 @@ export const JOKES_CONTENT = {
       title: "Khana Sharing Scam",
       emoji: "🍟",
       tag: "True Story",
-      body: "Ridhi: 'Mujhe bilkul bhookh nahi hai, tum apne liye hi order karo.'\n\n5 minutes later: Mere plate ke 70% fries aur momos mysterious tareeke se gayab! 😂",
-      bonusPunchline: "Plot twist: Mujhe tumhe apna khana churate dekhna bhi romantic lagta hai. Main toh aur order kar doon! 🥟💖",
+      body: "Ridhi: 'Mujhe bilkul bhookh nahi hai, tum apne liye hi order karo.'\n\n5 minutes later: Mere plate ke 70% fries aur 3 pizza slices mysterious tareeke se gayab! 😂",
+      bonusPunchline: "Plot twist: Mujhe tumhe apna khana churate dekhna bhi romantic lagta hai. Main toh extra-large order kar doon! 🍕💖",
     },
     {
       id: 5,
@@ -152,7 +154,7 @@ export const JOKES_CONTENT = {
       emoji: "⚖️",
       tag: "Guilty As Charged",
       body: "Your Honour, main apne saare crimes accept karta hoon — oversmart banna, late samajhna, aur Ridhi ko tease karna. Bas saza mein lifetime unke saath rehne ki umar qaid de do!",
-      bonusPunchline: "Bail condition: 1 sweet smile + 2 plate tandoori momos + 100% attention to madam ji! 🥟⚖️",
+      bonusPunchline: "Bail condition: 1 sweet smile + extra-cheese pizza + 100% attention to madam ji! 🍕⚖️",
     },
     {
       id: 6,
@@ -345,8 +347,8 @@ export const FORGIVENESS_CONTENT = {
   notYetButtonLabels: [
     "Not yet, try harder 🙄",
     "Thoda aur manao 😤",
-    "Hmm... dekhte hain 🤔",
-    "Momos leke aao pehle 🥟",
+    "Anvi ko bolun kya? 👧",
+    "Pizza leke aao pehle 🍕",
     "Still thinking... 🙄💗",
   ],
   skipLabel: "Skip for now & keep exploring →",
@@ -360,9 +362,58 @@ export const FORGIVENESS_CONTENT = {
     "Ouch! Teddy bear emotional damage mein chala gaya. 😭🧸",
     "Understood madam! Apologizing.exe is running at 200% CPU speed... 🥺",
     "Mission Ridhi's Smile: 38% completed. Deploying extra cute puppy eyes now! 👀💗",
-    "Ek plate tandoori momos + chocolate + 100 forehead kisses ka offer? 🥟🍫💋",
+    "Ek hot extra-cheese pizza + chocolate + 100 forehead kisses ka offer? 🍕🍫💋",
+    "Agar mere liye nahi, toh kam se kam choti behen Anvi ke liye hi maaf kar do na 🥺👧💗",
     "Okay, main khud hi apna kaan pakad ke yahan baith gaya hoon... ab toh hass do? 🙇‍♂️😂❤️",
   ],
+};
+
+export const WISH_AND_ANVI_CONTENT = {
+  badge: "11:11 Wishes & Little Sis Appeal ✨👧",
+  heading: "11:11 Wishes & Someone Special Rooting For Me 🌠",
+  subtitle:
+    "Har 11:11 pe ek hi dua maangta hoon... aur iss baar toh meri side pe tumhari pyaari choti behen Anvi bhi khadi hai! 🥺💗",
+  clockLabel: "MAKE A WISH · ALWAYS FOR US",
+  wishButtonLabel: "Send an 11:11 Wish ✨",
+  wishes: [
+    {
+      id: 1,
+      tag: "Wish #01 · Forever",
+      text: "11:11 — Ridhi ki aankhon mein kabhi meri wajah se udaasi na aaye, sirf khushi aur sukoon rahe. ✨💗",
+    },
+    {
+      id: 2,
+      tag: "Wish #02 · Always Us",
+      text: "11:11 — Chahe jitne bhi silly fights ya misunderstandings ho jaayein, hum dono hamesha ek doosre ko hi choose karein. 🥹🤞",
+    },
+    {
+      id: 3,
+      tag: "Wish #03 · Secret",
+      text: "11:11 — Jab bhi tum raat ko 11:11 dekho, tumhe yaad aaye ki ek pagal ladka har pal sirf tumhari khushi maangta hai. 💘🌙",
+    },
+    {
+      id: 4,
+      tag: "Wish #04 · Dreams",
+      text: "11:11 — Tumhare aur Anvi ke chehre pe hamesha woh innocent, bright smile bani rahe — main hamesha dono ka khayal rakhna chahta hoon. 🌟❤️",
+    },
+    {
+      id: 5,
+      tag: "Wish #05 · Tonight",
+      text: "11:11 — Bas ek choti si wish aaj ke liye: meri jaan jaldi se pighal jaaye, maaf kar de, aur saath mein extra-cheese pizza khaye! 🥺🍕",
+    },
+  ],
+  anviCard: {
+    badge: "VIP Endorsement · Anvi's Verdict 👧👑",
+    title: "If Not For Me, Forgive Me At Least For Little Anvi 🥺💖",
+    paragraphs: [
+      "Ridhi, tum jaanti ho main tumse kitna pyaar karta hoon — aur utni hi dil se main tumhari choti behen Anvi ki bhi care karta hoon. Mere liye woh sirf tumhari behen nahi hai, meri apni choti si behen jaisi hai jiski smile aur happiness mere liye bahut matter karti hai.",
+      "Aur sach bataun? Iss baar toh Anvi ne bhi bol diya hai ki 'Bhavay ko maaf kar do!' 😭✨",
+      "Toh agar iss idiot ki baaton se abhi bhi thoda gussa ho aur mere liye nahi pighal rahi ho... toh kam se kam apni pyaari choti behen Anvi ke liye hi mujhe maaf kar do na! Choti behen ki wish koi didi mana thodi karti hai? 🥺💗",
+    ],
+    buttonLabel: "Okay, Anvi ki baat maan li 🥹👧💗",
+    acceptedMessage:
+      "YAYYY! Anvi & Bhavay officially high-fiving right now! Thank you meri pyaari didi ji — ab neeche jaake final 'I forgive you' bhi daba do! 🥳👧🫶",
+  },
 };
 
 export const GIFT_CONTENT = {
@@ -377,10 +428,10 @@ export const GIFT_CONTENT = {
   ],
   coupons: [
     {
-      id: "momos-date",
-      emoji: "🥟",
-      title: "Unlimited Momos / Dessert Date",
-      subtitle: "Whatever you crave, whenever you want — zero budget limit, 100% my treat!",
+      id: "pizza-date",
+      emoji: "🍕",
+      title: "Unlimited Pizza & Dessert Date",
+      subtitle: "Extra cheese, zero budget limit, whatever toppings you crave — 100% my treat!",
       validity: "Valid Forever · No Expiry",
     },
     {
