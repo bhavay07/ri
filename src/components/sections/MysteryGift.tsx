@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import confetti from "canvas-confetti";
 import { AnimatePresence, motion } from "framer-motion";
-import { Gift, Sparkles, Heart } from "lucide-react";
+import { Gift, Sparkles, Heart, CheckCircle2, Ticket } from "lucide-react";
 import { GIFT_CONTENT } from "@/config/siteContent";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,6 +15,7 @@ export const MysteryGift: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [opened, setOpened] = useState(false);
   const [openingAnim, setOpeningAnim] = useState(false);
+  const [claimedIds, setClaimedIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -53,6 +54,20 @@ export const MysteryGift: React.FC = () => {
         });
       }
     }, 680);
+  };
+
+  const handleClaimCoupon = (couponId: string) => {
+    if (claimedIds[couponId]) return;
+    setClaimedIds((prev) => ({ ...prev, [couponId]: true }));
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced) {
+      confetti({
+        particleCount: 30,
+        spread: 60,
+        origin: { y: 0.7 },
+        colors: ["#FFD6E7", "#F8BBD0", "#E6DDFB", "#F46C95"],
+      });
+    }
   };
 
   return (
@@ -215,6 +230,72 @@ export const MysteryGift: React.FC = () => {
                           {line}
                         </motion.p>
                       ))}
+                    </div>
+
+                    {/* Interactive Claimable Love & Peace Treaty Coupons */}
+                    <div className="mt-8 border-t border-[#F8BBD0]/60 pt-6 dark:border-[#783c5c]">
+                      <div className="mb-4 flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wider text-[#b64875] dark:text-[#F8BBD0]">
+                          <Ticket className="h-4 w-4" />
+                          <span>Ridhi&apos;s VIP Peace Treaty Coupons</span>
+                        </span>
+                        <Badge variant="lavender" className="text-xs">
+                          Claimed: {Object.values(claimedIds).filter(Boolean).length} /{" "}
+                          {GIFT_CONTENT.coupons.length}
+                        </Badge>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                        {GIFT_CONTENT.coupons.map((coupon, idx) => {
+                          const isClaimed = !!claimedIds[coupon.id];
+                          return (
+                            <motion.button
+                              key={coupon.id}
+                              type="button"
+                              onClick={() => handleClaimCoupon(coupon.id)}
+                              initial={{ opacity: 0, y: 12 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ delay: 0.15 + idx * 0.08 }}
+                              whileHover={{ scale: isClaimed ? 1 : 1.02, y: isClaimed ? 0 : -2 }}
+                              whileTap={{ scale: 0.97 }}
+                              className={`flex flex-col justify-between rounded-2xl border-2 border-dashed p-4 text-left transition-all focus:outline-none focus-visible:ring-4 focus-visible:ring-[#F4AFC4] ${
+                                isClaimed
+                                  ? "border-[#F46C95] bg-[#FFD6E7]/55 dark:border-[#c95683] dark:bg-[#49223a]/80"
+                                  : "border-[#F4AFC4]/90 bg-white/85 hover:border-[#F46C95] hover:bg-[#FFD6E7]/30 dark:border-[#8c4368] dark:bg-[#331a2b]/80"
+                              }`}
+                            >
+                              <div>
+                                <div className="mb-1.5 flex items-center justify-between">
+                                  <span className="text-2xl">{coupon.emoji}</span>
+                                  <span className="rounded-full bg-[#E6DDFB]/80 px-2.5 py-0.5 text-[10px] font-semibold text-[#563B50] dark:bg-[#4c2b59] dark:text-[#FFD6E7]">
+                                    {coupon.validity}
+                                  </span>
+                                </div>
+                                <h4 className="font-display text-base font-bold text-[#563B50] dark:text-[#FFE7F1]">
+                                  {coupon.title}
+                                </h4>
+                                <p className="mt-1 text-xs leading-relaxed text-[#563B50]/80 dark:text-[#FFE7F1]/80">
+                                  {coupon.subtitle}
+                                </p>
+                              </div>
+
+                              <div className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#b64875] dark:text-[#F8BBD0]">
+                                {isClaimed ? (
+                                  <>
+                                    <CheckCircle2 className="h-4 w-4 text-[#d94d7a]" />
+                                    <span>CLAIMED BY MADAM JI ✓</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Sparkles className="h-3.5 w-3.5" />
+                                    <span>Tap to claim voucher 💗</span>
+                                  </>
+                                )}
+                              </div>
+                            </motion.button>
+                          );
+                        })}
+                      </div>
                     </div>
                   </CardContent>
                 </Card>

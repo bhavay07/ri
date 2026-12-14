@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { AnimatePresence, motion } from "framer-motion";
-import { Heart, Sparkles, ArrowDown } from "lucide-react";
+import { Heart, Sparkles, ArrowDown, Music2 } from "lucide-react";
 import { HERO_CONTENT } from "@/config/siteContent";
 import { TeddyBear } from "@/components/TeddyBear";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,9 @@ import { Badge } from "@/components/ui/badge";
 
 interface HeroSectionProps {
   onProceedToLetter: () => void;
+  onStartSong: () => void;
+  isMusicOn: boolean;
+  onToggleMusic: () => void;
 }
 
 const HERO_FLOATERS = [
@@ -26,6 +29,9 @@ const PLEAD_EMOJIS = ["🥺", "🍫", "🧸", "💗", "🙏"];
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onProceedToLetter,
+  onStartSong,
+  isMusicOn,
+  onToggleMusic,
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const transitionOverlayRef = useRef<HTMLDivElement>(null);
@@ -61,6 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   const handleAccept = () => {
     if (isTransitioning) return;
+    onStartSong();
     setIsTransitioning(true);
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -147,11 +154,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             🧸
           </motion.span>
 
-          <div className="mb-3 flex justify-center">
+          <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
             <Badge variant="rose" className="px-4 py-1.5 text-xs sm:text-sm">
               <Sparkles className="h-3.5 w-3.5 text-[#d95384]" />
               <span>A tiny peace offering for Ridhi</span>
             </Badge>
+            <button
+              type="button"
+              onClick={onToggleMusic}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#F4AFC4]/80 bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-[#b64875] shadow-sm transition hover:bg-[#FFD6E7]/70 dark:border-[#8c4368] dark:bg-[#3a1d31]/85 dark:text-[#FFD6E7]"
+            >
+              <Music2 className={`h-3.5 w-3.5 ${isMusicOn ? "animate-pulse text-[#d94d7a]" : ""}`} />
+              <span>
+                {isMusicOn
+                  ? "Playing: Choo Lo — The Local Train 🎵"
+                  : "Tap to play our song: Choo Lo 🎵"}
+              </span>
+            </button>
           </div>
 
           {/* Animated Teddy Bear with pulsing heart halo */}
@@ -241,7 +260,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onClick={() => setAngryClicks((c) => c + 1)}
                 className="w-full sm:w-auto min-w-[230px]"
               >
-                {HERO_CONTENT.angryButton}
+                {angryClicks >= 4
+                  ? "Ab toh thoda smile karo 🥺"
+                  : angryClicks >= 2
+                  ? "Still gussa hoon 😤"
+                  : HERO_CONTENT.angryButton}
               </Button>
             </motion.div>
           </motion.div>
@@ -273,7 +296,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     </motion.span>
                   ))}
                 </div>
-                {HERO_CONTENT.angryReaction}
+                {
+                  HERO_CONTENT.angryReactions[
+                    (angryClicks - 1) % HERO_CONTENT.angryReactions.length
+                  ]
+                }
               </motion.div>
             )}
           </AnimatePresence>

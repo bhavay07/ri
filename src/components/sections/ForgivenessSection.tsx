@@ -180,7 +180,12 @@ export const ForgivenessSection: React.FC<ForgivenessSectionProps> = ({
                         onClick={handleNotYet}
                         className="w-full sm:w-auto min-w-[220px]"
                       >
-                        {FORGIVENESS_CONTENT.notYetButton}
+                        {notYetIndex >= 0
+                          ? FORGIVENESS_CONTENT.notYetButtonLabels[
+                              (notYetIndex + 1) %
+                                FORGIVENESS_CONTENT.notYetButtonLabels.length
+                            ]
+                          : FORGIVENESS_CONTENT.notYetButton}
                       </Button>
                     </motion.div>
                   </div>

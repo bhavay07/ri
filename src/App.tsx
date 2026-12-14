@@ -85,9 +85,22 @@ export function App() {
     target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const handleToggleMusic = () => {
-    const playing = ambientAudio.toggle();
+  const handleToggleMusic = async () => {
+    const playing = await ambientAudio.toggle();
     setIsMusicOn(playing);
+  };
+
+  const handleStartSong = () => {
+    void ambientAudio.start(true).then((playing) => {
+      if (playing) {
+        setIsMusicOn(true);
+      }
+    });
+  };
+
+  const handleProceedToLetter = () => {
+    handleStartSong();
+    scrollToSection("letter");
   };
 
   return (
@@ -107,10 +120,15 @@ export function App() {
         />
 
         <main className="relative z-10">
-          <HeroSection onProceedToLetter={() => scrollToSection("letter")} />
+          <HeroSection
+            onProceedToLetter={handleProceedToLetter}
+            onStartSong={handleStartSong}
+            isMusicOn={isMusicOn}
+            onToggleMusic={handleToggleMusic}
+          />
 
           <SectionDivider label="dil ki baat 💌" />
-          <ApologyLetter />
+          <ApologyLetter onStartSong={handleStartSong} />
 
           <SectionDivider label="sachcha pyaar 🥺💗" />
           <TrueSoulGallery />

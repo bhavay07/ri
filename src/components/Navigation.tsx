@@ -93,7 +93,7 @@ export const Navigation: React.FC<NavigationProps> = ({
                 <button
                   type="button"
                   onClick={onToggleMusic}
-                  aria-label={isMusicOn ? "Pause background melody" : "Play soft melody"}
+                  aria-label={isMusicOn ? "Pause Choo Lo song" : "Play Choo Lo song"}
                   className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition ${
                     isMusicOn
                       ? "border-[#F46C95] bg-[#FFD6E7]/85 text-[#563B50] dark:bg-[#702a49] dark:text-[#FFD6E7]"
@@ -106,12 +106,14 @@ export const Navigation: React.FC<NavigationProps> = ({
                     <VolumeX className="h-4 w-4" />
                   )}
                   <span className="hidden sm:inline">
-                    {isMusicOn ? "Music On" : "Music Off"}
+                    {isMusicOn ? "Choo Lo 🎵" : "Play Song 🎵"}
                   </span>
                 </button>
               </TooltipTrigger>
               <TooltipContent>
-                {isMusicOn ? "Mute soft instrumental" : "Play soft instrumental"}
+                {isMusicOn
+                  ? "Pause Choo Lo — The Local Train"
+                  : "Play Choo Lo — The Local Train"}
               </TooltipContent>
             </Tooltip>
 

@@ -11,7 +11,11 @@ import { Button } from "@/components/ui/button";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export const ApologyLetter: React.FC = () => {
+interface ApologyLetterProps {
+  onStartSong?: () => void;
+}
+
+export const ApologyLetter: React.FC<ApologyLetterProps> = ({ onStartSong }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const openTimerRef = useRef<number | null>(null);
   const [isOpening, setIsOpening] = useState(false);
@@ -44,6 +48,7 @@ export const ApologyLetter: React.FC = () => {
 
   const handleOpenEnvelope = () => {
     if (isOpen || isOpening) return;
+    onStartSong?.();
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {

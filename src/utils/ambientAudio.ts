@@ -1,78 +1,94 @@
-// Gentle, offline Web Audio API romantic music-box / soft pad player (OFF by default)
+// Song player for "Choo Lo — The Local Train" with smooth fade-in and loop
 
-class RomanticAmbientAudio {
-  private ctx: AudioContext | null = null;
-  private timer: number | null = null;
+class RomanticSongPlayer {
+  private audio: HTMLAudioElement | null = null;
+  private fadeTimer: number | null = null;
   private isPlaying = false;
-  private step = 0;
+  private userManuallyMuted = false;
+  private readonly trackSrc = "/audio/choo-lo.mp3";
+  private readonly targetVolume = 0.55;
 
-  // Soft Cmaj7 -> Am7 -> Fmaj7 -> G6 arpeggio frequencies (Hz)
-  private readonly notes = [
-    261.63, 329.63, 392.0, 493.88,
-    220.0, 261.63, 329.63, 392.0,
-    174.61, 220.0, 261.63, 329.63,
-    196.0, 246.94, 293.66, 329.63,
-  ];
-
-  private playTone(freq: number) {
-    if (!this.ctx) return;
-    const now = this.ctx.currentTime;
-    const osc = this.ctx.createOscillator();
-    const gain = this.ctx.createGain();
-
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(freq, now);
-
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.08);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
-
-    osc.connect(gain);
-    gain.connect(this.ctx.destination);
-
-    osc.start(now);
-    osc.stop(now + 1.5);
+  private ensureAudio(): HTMLAudioElement | null {
+    if (typeof window === "undefined") return null;
+    if (!this.audio) {
+      const el = new Audio(this.trackSrc);
+      el.loop = true;
+      el.preload = "auto";
+      el.volume = 0;
+      this.audio = el;
+    }
+    return this.audio;
   }
 
-  public start() {
-    if (this.isPlaying) return;
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-
-    if (!this.ctx) {
-      this.ctx = new AudioCtx();
-    }
-    if (this.ctx.state === "suspended") {
-      void this.ctx.resume();
-    }
-
-    this.isPlaying = true;
-    this.playTone(this.notes[this.step % this.notes.length]);
-    this.step += 1;
-
-    this.timer = window.setInterval(() => {
-      if (!this.isPlaying) return;
-      this.playTone(this.notes[this.step % this.notes.length]);
-      this.step += 1;
-    }, 680);
-  }
-
-  public stop() {
-    this.isPlaying = false;
-    if (this.timer !== null) {
-      window.clearInterval(this.timer);
-      this.timer = null;
+  private clearFade() {
+    if (this.fadeTimer !== null) {
+      window.clearInterval(this.fadeTimer);
+      this.fadeTimer = null;
     }
   }
 
-  public toggle(): boolean {
-    if (this.isPlaying) {
-      this.stop();
+  private fadeIn(audio: HTMLAudioElement) {
+    this.clearFade();
+    audio.volume = 0.05;
+    this.fadeTimer = window.setInterval(() => {
+      if (!this.isPlaying) {
+        this.clearFade();
+        return;
+      }
+      const nextVol = Math.min(this.targetVolume, audio.volume + 0.05);
+      audio.volume = nextVol;
+      if (nextVol >= this.targetVolume) {
+        this.clearFade();
+      }
+    }, 120);
+  }
+
+  public async start(fromAutoTrigger = false): Promise<boolean> {
+    if (fromAutoTrigger && this.userManuallyMuted) {
       return false;
     }
-    this.start();
-    return true;
+    if (this.isPlaying) return true;
+
+    const audio = this.ensureAudio();
+    if (!audio) return false;
+
+    try {
+      this.isPlaying = true;
+      await audio.play();
+      this.fadeIn(audio);
+      if (!fromAutoTrigger) {
+        this.userManuallyMuted = false;
+      }
+      return true;
+    } catch {
+      this.isPlaying = false;
+      return false;
+    }
+  }
+
+  public stop(manual = false) {
+    this.clearFade();
+    this.isPlaying = false;
+    if (manual) {
+      this.userManuallyMuted = true;
+    }
+    if (this.audio) {
+      this.audio.pause();
+    }
+  }
+
+  public async toggle(): Promise<boolean> {
+    if (this.isPlaying) {
+      this.stop(true);
+      return false;
+    }
+    this.userManuallyMuted = false;
+    return this.start(false);
+  }
+
+  public getIsPlaying(): boolean {
+    return this.isPlaying;
   }
 }
 
-export const ambientAudio = new RomanticAmbientAudio();
+export const ambientAudio = new RomanticSongPlayer();

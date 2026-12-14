@@ -172,7 +172,11 @@ export const VirtualHug: React.FC = () => {
                   transition={{ type: "spring", stiffness: 240, damping: 18 }}
                   className="mx-auto mb-7 max-w-xl rounded-3xl border border-[#F4AFC4]/70 bg-white/92 px-6 py-4 text-sm font-medium leading-relaxed text-[#563B50] shadow-romantic sm:text-base dark:border-[#99476f] dark:bg-[#3a1d31]/90 dark:text-[#FFE7F1]"
                 >
-                  {HUG_CONTENT.message}
+                  {
+                    HUG_CONTENT.messages[
+                      Math.min(hugCount - 1, HUG_CONTENT.messages.length - 1)
+                    ]
+                  }
                 </motion.div>
               )}
             </AnimatePresence>
