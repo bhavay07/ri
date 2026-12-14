@@ -52,17 +52,17 @@ export const FinalMessage: React.FC = () => {
       ref={sectionRef}
       className="relative z-10 overflow-hidden bg-gradient-to-t from-[#FFD6E7]/85 via-[#FFF9F5]/90 to-transparent px-4 py-24 sm:py-32 dark:from-[#3a162d]/95 dark:via-[#24121f]/90"
     >
-      {/* Gently drifting petals */}
+      {/* Gently drifting petals across full section height */}
       {PETALS.map((p) => (
         <motion.span
           key={p.id}
           aria-hidden="true"
-          initial={{ y: -20, opacity: 0, rotate: 0 }}
+          initial={{ top: "-8%", opacity: 0, rotate: 0 }}
           animate={{
-            y: ["0%", "110%"],
-            opacity: [0, 0.75, 0],
-            rotate: [0, 120, 240],
-            x: [0, 18, -12],
+            top: ["-8%", "108%"],
+            opacity: [0, 0.85, 0.85, 0],
+            rotate: [0, 140, 280],
+            x: [0, 22, -16, 12],
           }}
           transition={{
             duration: p.duration,
@@ -70,7 +70,7 @@ export const FinalMessage: React.FC = () => {
             repeat: Infinity,
             ease: "linear",
           }}
-          className="pointer-events-none absolute top-0 text-xl select-none"
+          className="pointer-events-none absolute text-xl select-none"
           style={{ left: p.left }}
         >
           🌸
@@ -98,13 +98,21 @@ export const FinalMessage: React.FC = () => {
 
         {/* Animated Beating Heart Finale */}
         <div className="final-reveal-line mt-8 flex flex-col items-center gap-6">
-          <motion.div
-            animate={{ scale: [1, 1.18, 1, 1.14, 1] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-            className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD6E7] to-[#F4AFC4] shadow-romantic dark:from-[#6b2646] dark:to-[#a84b76]"
-          >
-            <Heart className="h-8 w-8 fill-[#e6497b] text-[#e6497b] dark:fill-[#FFD6E7] dark:text-[#FFD6E7]" />
-          </motion.div>
+          <div className="relative flex items-center justify-center">
+            <motion.span
+              animate={{ scale: [1, 1.55], opacity: [0.55, 0] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+              aria-hidden="true"
+              className="pointer-events-none absolute h-16 w-16 rounded-full border-2 border-[#F46C95]/70"
+            />
+            <motion.div
+              animate={{ scale: [1, 1.18, 1, 1.14, 1] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+              className="relative inline-flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD6E7] to-[#F4AFC4] shadow-romantic dark:from-[#6b2646] dark:to-[#a84b76]"
+            >
+              <Heart className="h-8 w-8 fill-[#e6497b] text-[#e6497b] dark:fill-[#FFD6E7] dark:text-[#FFD6E7]" />
+            </motion.div>
+          </div>
 
           <Button variant="blush" size="sm" onClick={scrollToTop}>
             <RotateCcw className="h-4 w-4" />

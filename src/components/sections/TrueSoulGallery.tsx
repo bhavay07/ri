@@ -117,12 +117,15 @@ export const TrueSoulGallery: React.FC = () => {
       <motion.article
         key={photo.id}
         layout
-        initial={{ opacity: 0, scale: 0.92, y: 16 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
+        initial={{ opacity: 0, scale: 0.92, y: 20 }}
+        whileInView={{ opacity: 1, scale: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.12 }}
         exit={{ opacity: 0, scale: 0.9 }}
         transition={{
-          duration: 0.35,
-          delay: Math.min(index * 0.03, 0.25),
+          type: "spring",
+          stiffness: 210,
+          damping: 20,
+          delay: Math.min((index % 4) * 0.05, 0.2),
         }}
         whileHover={{
           y: -10,

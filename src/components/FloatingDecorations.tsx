@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "framer-motion";
 import { Heart, Sparkles, Flower2, Cloud } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -32,7 +33,15 @@ const ORNAMENTS: OrnamentConfig[] = [
 
 function ButterflyGlyph({ size, color }: { size: number; color: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <motion.svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      fill="none"
+      aria-hidden="true"
+      animate={{ scaleX: [1, 0.58, 1], y: [0, -4, 0] }}
+      transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+    >
       <path
         d="M16 15C13 8 4 6 5 14C6 19 12 19 16 17C20 19 26 19 27 14C28 6 19 8 16 15Z"
         fill={color}
@@ -44,7 +53,7 @@ function ButterflyGlyph({ size, color }: { size: number; color: string }) {
         opacity="0.75"
       />
       <line x1="16" y1="11" x2="16" y2="24" stroke="#563B50" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
+    </motion.svg>
   );
 }
 
@@ -87,14 +96,26 @@ export const FloatingDecorations: React.FC = () => {
       <div className="animate-pulse-soft absolute top-1/3 -right-40 h-[30rem] w-[30rem] rounded-full bg-[#E6DDFB]/60 blur-3xl dark:bg-[#492e70]/25" />
       <div className="animate-pulse-soft absolute bottom-0 left-1/4 h-[26rem] w-[26rem] rounded-full bg-[#F8BBD0]/40 blur-3xl dark:bg-[#78264b]/20" />
 
-      {ORNAMENTS.map((item) => (
+      {ORNAMENTS.map((item, idx) => (
         <div
           key={item.id}
           data-depth={item.depth}
           className="parallax-ornament absolute opacity-65 dark:opacity-35"
           style={{ left: item.left, top: item.top }}
         >
-          <div className="animate-float-slow">
+          <motion.div
+            animate={{
+              y: [0, -10 - (idx % 3) * 4, 0],
+              x: [0, idx % 2 === 0 ? 7 : -7, 0],
+              rotate: [0, idx % 2 === 0 ? 6 : -6, 0],
+            }}
+            transition={{
+              duration: 4.5 + (idx % 4) * 0.9,
+              delay: (idx % 5) * 0.35,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
             {item.kind === "heart" && (
               <Heart
                 style={{ width: item.size, height: item.size, color: item.color }}
@@ -120,7 +141,7 @@ export const FloatingDecorations: React.FC = () => {
             {item.kind === "butterfly" && (
               <ButterflyGlyph size={item.size} color={item.color} />
             )}
-          </div>
+          </motion.div>
         </div>
       ))}
     </div>

@@ -69,11 +69,25 @@ export const ReasonsSection: React.FC = () => {
   };
 
   const revealAll = () => {
-    const next: Record<number, boolean> = {};
-    REASONS_CONTENT.reasons.forEach((r) => {
-      next[r.id] = true;
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      const next: Record<number, boolean> = {};
+      REASONS_CONTENT.reasons.forEach((r) => {
+        next[r.id] = true;
+      });
+      setFlippedIds(next);
+      return;
+    }
+
+    REASONS_CONTENT.reasons.forEach((r, index) => {
+      window.setTimeout(() => {
+        setFlippedIds((prev) => ({ ...prev, [r.id]: true }));
+        setRecentSparkleId(r.id);
+        window.setTimeout(() => {
+          setRecentSparkleId((curr) => (curr === r.id ? null : curr));
+        }, 550);
+      }, index * 85);
     });
-    setFlippedIds(next);
   };
 
   const resetAll = () => {

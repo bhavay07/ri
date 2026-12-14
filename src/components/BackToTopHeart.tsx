@@ -39,6 +39,12 @@ export const BackToTopHeart: React.FC = () => {
                   aria-label="Back to top"
                   className="group relative flex h-12 w-12 items-center justify-center rounded-full border-2 border-white/85 bg-gradient-to-br from-[#F4AFC4] to-[#F46C95] text-white shadow-romantic-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-[#FFD6E7] dark:border-[#99476f]"
                 >
+                  <motion.span
+                    animate={{ scale: [1, 1.4], opacity: [0.45, 0] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 rounded-full border-2 border-[#F46C95]"
+                  />
                   <Heart className="h-6 w-6 fill-white/30 transition-transform group-hover:scale-110" />
                   <ArrowUp className="absolute h-3.5 w-3.5 stroke-[2.75]" />
                 </motion.button>

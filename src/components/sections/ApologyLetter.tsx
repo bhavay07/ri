@@ -147,21 +147,31 @@ export const ApologyLetter: React.FC<ApologyLetterProps> = ({ onStartSong }) => 
 
                   {/* Decorative Wax Seal */}
                   <div className="relative z-10 flex flex-col items-center py-4 text-center">
-                    <motion.div
-                      animate={
-                        isOpening
-                          ? { scale: 1.35, rotate: -18, opacity: 0 }
-                          : { scale: [1, 1.1, 1], rotate: [0, 3, -3, 0] }
-                      }
-                      transition={
-                        isOpening
-                          ? { duration: 0.35 }
-                          : { duration: 2.4, repeat: Infinity }
-                      }
-                      className="mb-6 flex h-20 w-20 items-center justify-center rounded-full border-4 border-white/90 bg-gradient-to-br from-[#F46C95] to-[#d94d7a] text-white shadow-lg"
-                    >
-                      <Heart className="h-9 w-9 fill-white" />
-                    </motion.div>
+                    <div className="relative mb-6 flex items-center justify-center">
+                      {!isOpening && (
+                        <motion.span
+                          animate={{ scale: [1, 1.42], opacity: [0.55, 0] }}
+                          transition={{ duration: 1.9, repeat: Infinity, ease: "easeOut" }}
+                          aria-hidden="true"
+                          className="pointer-events-none absolute h-20 w-20 rounded-full border-2 border-[#F46C95]/75"
+                        />
+                      )}
+                      <motion.div
+                        animate={
+                          isOpening
+                            ? { scale: 1.35, rotate: -18, opacity: 0 }
+                            : { scale: [1, 1.1, 1], rotate: [0, 3, -3, 0] }
+                        }
+                        transition={
+                          isOpening
+                            ? { duration: 0.35 }
+                            : { duration: 2.4, repeat: Infinity }
+                        }
+                        className="relative flex h-20 w-20 items-center justify-center rounded-full border-4 border-white/90 bg-gradient-to-br from-[#F46C95] to-[#d94d7a] text-white shadow-lg"
+                      >
+                        <Heart className="h-9 w-9 fill-white" />
+                      </motion.div>
+                    </div>
 
                     <p className="font-handwritten text-3xl font-semibold text-[#563B50] sm:text-4xl dark:text-[#FFE7F1]">
                       {LETTER_CONTENT.envelopeFront}

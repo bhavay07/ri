@@ -118,7 +118,19 @@ export const MysteryGift: React.FC = () => {
                   }
                   className="group relative cursor-pointer focus:outline-none"
                 >
-                  <div className="absolute -inset-6 rounded-full bg-gradient-to-r from-[#FFD6E7]/75 via-[#F4AFC4]/55 to-[#E6DDFB]/75 blur-2xl" />
+                  <motion.div
+                    animate={
+                      openingAnim
+                        ? { scale: [1, 1.45], opacity: [0.9, 0.2] }
+                        : { scale: [0.96, 1.06, 0.96], opacity: [0.65, 0.9, 0.65] }
+                    }
+                    transition={
+                      openingAnim
+                        ? { duration: 0.6 }
+                        : { duration: 2.8, repeat: Infinity, ease: "easeInOut" }
+                    }
+                    className="absolute -inset-6 rounded-full bg-gradient-to-r from-[#FFD6E7]/75 via-[#F4AFC4]/55 to-[#E6DDFB]/75 blur-2xl"
+                  />
 
                   {/* Twinkling stars around gift */}
                   <motion.span
@@ -281,10 +293,15 @@ export const MysteryGift: React.FC = () => {
 
                               <div className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#b64875] dark:text-[#F8BBD0]">
                                 {isClaimed ? (
-                                  <>
+                                  <motion.span
+                                    initial={{ scale: 1.65, opacity: 0, rotate: -8 }}
+                                    animate={{ scale: 1, opacity: 1, rotate: 0 }}
+                                    transition={{ type: "spring", stiffness: 320, damping: 16 }}
+                                    className="inline-flex items-center gap-1.5"
+                                  >
                                     <CheckCircle2 className="h-4 w-4 text-[#d94d7a]" />
                                     <span>CLAIMED BY MADAM JI ✓</span>
-                                  </>
+                                  </motion.span>
                                 ) : (
                                   <>
                                     <Sparkles className="h-3.5 w-3.5" />

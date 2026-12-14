@@ -2,23 +2,15 @@ import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import confetti from "canvas-confetti";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useInView } from "framer-motion";
 import { Clock, Heart, Sparkles, Star, ArrowDown } from "lucide-react";
 import { WISH_AND_ANVI_CONTENT } from "@/config/siteContent";
+import { RealisticShootingStarCanvas } from "@/components/RealisticShootingStarCanvas";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const TWINKLE_STARS = [
-  { id: 1, left: "8%", top: "14%", delay: 0, size: "text-sm" },
-  { id: 2, left: "86%", top: "12%", delay: 0.4, size: "text-base" },
-  { id: 3, left: "16%", top: "78%", delay: 0.9, size: "text-xs" },
-  { id: 4, left: "90%", top: "70%", delay: 1.3, size: "text-sm" },
-  { id: 5, left: "50%", top: "8%", delay: 0.7, size: "text-xs" },
-  { id: 6, left: "74%", top: "84%", delay: 1.6, size: "text-base" },
-];
 
 interface WishesAndAnviSectionProps {
   onProceedToForgiveness?: () => void;
@@ -28,10 +20,18 @@ export const WishesAndAnviSection: React.FC<WishesAndAnviSectionProps> = ({
   onProceedToForgiveness,
 }) => {
   const sectionRef = useRef<HTMLElement>(null);
+  const skyCardRef = useRef<HTMLDivElement>(null);
+  const isSkyInView = useInView(skyCardRef, { once: true, amount: 0.4 });
   const [wishIndex, setWishIndex] = useState(0);
   const [wishCount, setWishCount] = useState(1);
   const [shootingStarKey, setShootingStarKey] = useState(0);
   const [anviAccepted, setAnviAccepted] = useState(false);
+
+  useEffect(() => {
+    if (isSkyInView && shootingStarKey === 0) {
+      setShootingStarKey(1);
+    }
+  }, [isSkyInView, shootingStarKey]);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -59,16 +59,6 @@ export const WishesAndAnviSection: React.FC<WishesAndAnviSectionProps> = ({
     setWishIndex((prev) => (prev + 1) % WISH_AND_ANVI_CONTENT.wishes.length);
     setWishCount((c) => c + 1);
     setShootingStarKey((k) => k + 1);
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!prefersReduced) {
-      confetti({
-        particleCount: 28,
-        spread: 65,
-        origin: { y: 0.6 },
-        colors: ["#E6DDFB", "#FFD6E7", "#F4AFC4", "#FFF5B8"],
-      });
-    }
   };
 
   const handleAnviAccept = () => {
@@ -109,48 +99,16 @@ export const WishesAndAnviSection: React.FC<WishesAndAnviSectionProps> = ({
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* Card 1: Animated 11:11 Wishing Portal */}
-        <div className="wishes-gsap-card lg:col-span-6">
-          <Card className="relative h-full overflow-hidden border-2 border-[#b594eb]/60 bg-gradient-to-br from-[#2a183b] via-[#3a1d3d] to-[#4c2448] text-[#FFE7F1] shadow-romantic-lg dark:border-[#9e7be0]/65">
-            {/* Twinkling Stars Backdrop */}
-            {TWINKLE_STARS.map((star) => (
-              <motion.span
-                key={star.id}
-                aria-hidden="true"
-                animate={{
-                  opacity: [0.3, 1, 0.3],
-                  scale: [0.8, 1.25, 0.8],
-                  rotate: [0, 15, 0],
-                }}
-                transition={{
-                  duration: 2.6,
-                  delay: star.delay,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className={`pointer-events-none absolute select-none text-[#FFF3C4] ${star.size}`}
-                style={{ left: star.left, top: star.top }}
-              >
-                ✦
-              </motion.span>
-            ))}
+        <div ref={skyCardRef} className="wishes-gsap-card lg:col-span-6">
+          <Card className="relative h-full overflow-hidden border-2 border-[#b594eb]/60 bg-gradient-to-br from-[#170d26] via-[#261439] to-[#3a1b3d] text-[#FFE7F1] shadow-romantic-lg dark:border-[#9e7be0]/65">
+            {/* Subtle Atmospheric Nebula Vignette */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(244,175,196,0.16),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(181,148,235,0.18),transparent_55%)]"
+            />
 
-            {/* Animated Shooting Star Streak on Wish Click */}
-            <AnimatePresence>
-              {shootingStarKey > 0 && (
-                <motion.div
-                  key={shootingStarKey}
-                  initial={{ x: -60, y: 20, opacity: 1, scale: 0.7 }}
-                  animate={{ x: 420, y: 150, opacity: 0, scale: 1.2 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.95, ease: "easeOut" }}
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-0 top-6 z-20 flex items-center gap-1"
-                >
-                  <span className="h-0.5 w-20 rounded-full bg-gradient-to-r from-transparent via-[#FFD6E7] to-[#FFF5B8]" />
-                  <span className="text-xl">🌠</span>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {/* Physics-Based 60fps Starfield & Realistic Shooting Star Canvas */}
+            <RealisticShootingStarCanvas triggerKey={shootingStarKey} />
 
             <CardContent className="relative z-10 flex h-full flex-col justify-between p-6 sm:p-9">
               <div>

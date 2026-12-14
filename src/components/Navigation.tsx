@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, useScroll, useSpring, AnimatePresence } from "framer-motion";
-import { Heart, Menu, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
+import { Heart, Menu, Moon, Sun, VolumeX, X } from "lucide-react";
 import { SITE_CONFIG } from "@/config/siteContent";
 import {
   Tooltip,
@@ -49,7 +49,13 @@ export const Navigation: React.FC<NavigationProps> = ({
             onClick={() => handleNavClick("hero")}
             className="flex items-center gap-2 rounded-full px-2 py-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4AFC4]"
           >
-            <Heart className="h-5 w-5 fill-[#F46C95] text-[#F46C95]" />
+            <motion.span
+              animate={{ scale: [1, 1.18, 1] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              className="inline-flex"
+            >
+              <Heart className="h-5 w-5 fill-[#F46C95] text-[#F46C95]" />
+            </motion.span>
             <span className="font-display text-lg font-bold text-[#563B50] sm:text-xl dark:text-[#FFE7F1]">
               {SITE_CONFIG.navBrand}
             </span>
@@ -101,7 +107,21 @@ export const Navigation: React.FC<NavigationProps> = ({
                   }`}
                 >
                   {isMusicOn ? (
-                    <Volume2 className="h-4 w-4 text-[#d94d7a] dark:text-[#FFD6E7]" />
+                    <span className="inline-flex items-end gap-0.5 h-3.5" aria-hidden="true">
+                      {[0, 0.18, 0.32].map((delay, i) => (
+                        <motion.span
+                          key={i}
+                          animate={{ height: ["35%", "100%", "45%", "90%", "35%"] }}
+                          transition={{
+                            duration: 0.95,
+                            delay,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                          }}
+                          className="w-[2.5px] rounded-full bg-[#d94d7a] dark:bg-[#FFD6E7]"
+                        />
+                      ))}
+                    </span>
                   ) : (
                     <VolumeX className="h-4 w-4" />
                   )}
