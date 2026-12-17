@@ -734,3 +734,18 @@ export const FINAL_CONTENT = {
   ],
   signatureLines: ["Khada hoon aaj bhi wahin — with all my heart,", "Your true soul, personal comedian & forever yours,", "Bhavay ❤️"],
 };
+
+export const POPUP_CONTENT = {
+  badge: "A quiet note from my heart 🤍",
+  title: "No hate, just honesty 🤍",
+  imagePath: "/images/bhavay/cuteme-2.jpeg",
+  imageAlt: "Little Bhavay",
+  audioPath: "/audio/reel-audio.mp3",
+  lines: [
+    "No hate, because you'll miss me when you realise this world won't treat you the way I did, and this little soul never intended to hurt you.",
+    "The anger was nothing but love and obsession to never leave you...",
+    "Take care, maybe in another life it will work out for us.",
+  ],
+  caption: "This little soul 🤍",
+  closeButton: "Take care 🤍",
+};

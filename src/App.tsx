@@ -10,6 +10,7 @@ import { Navigation } from "@/components/Navigation";
 import { LoadingScreen } from "@/components/LoadingScreen";
 import { HeartCursor } from "@/components/HeartCursor";
 import { SurpriseToast } from "@/components/SurpriseToast";
+import { CutemePopup } from "@/components/CutemePopup";
 import { BackToTopHeart } from "@/components/BackToTopHeart";
 import { SectionDivider } from "@/components/SectionDivider";
 
@@ -160,6 +161,7 @@ export function App() {
         </main>
 
         <SurpriseToast />
+        <CutemePopup isReady={!loading} />
         <BackToTopHeart />
       </div>
     </MotionConfig>
